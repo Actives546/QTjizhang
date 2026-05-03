@@ -176,24 +176,24 @@ void GameWidget::generateFood() {
 
     int random = QRandomGenerator::global()->bounded(100);
     
-    if (random < 45) {
+    if (random < 30) {
         generateNormalFood();
+    } else if (random < 48) {
+        generateBlueFood();
     } else if (random < 60) {
         generateGoldenFood();
-    } else if (random < 72) {
-        generateBlueFood();
-    } else if (random < 82) {
-        generatePurpleFood();
-    } else if (random < 88) {
+    } else if (random < 75) {
         generateGreenFood();
-    } else if (random < 92) {
-        generateRainbowFood();
-    } else if (random < 96) {
-        generateOrangeFood();
-    } else if (random < 98) {
+    } else if (random < 83) {
+        generatePurpleFood();
+    } else if (random < 90) {
         generateCyanFood();
-    } else {
+    } else if (random < 94) {
+        generateOrangeFood();
+    } else if (random < 97) {
         generatePinkFood();
+    } else {
+        generateRainbowFood();
     }
 }
 
@@ -384,7 +384,7 @@ void GameWidget::generatePinkFood() {
 
 void GameWidget::onFoodTimeout() {
     if (isFoodTemporary(currentFood.type) && isGameRunning && !isGamePaused) {
-        generateNormalFood();
+        generateFood();
         update();
     }
 }
