@@ -19,7 +19,14 @@ enum Difficulty {
 
 enum FoodType {
     NormalFood,
-    GoldenFood
+    GoldenFood,
+    BlueFood,
+    PurpleFood,
+    GreenFood,
+    RainbowFood,
+    OrangeFood,
+    CyanFood,
+    PinkFood
 };
 
 struct SnakeSegment {

@@ -13,7 +13,7 @@ EQ            = =
 
 CC            = gcc
 CXX           = g++
-DEFINES       = -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_NEEDS_QMAIN
+DEFINES       = -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -D_USE_MATH_DEFINES -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_NEEDS_QMAIN
 CFLAGS        = -fno-keep-inline-dllexport -g -Wall -Wextra -Wextra $(DEFINES)
 CXXFLAGS      = -fno-keep-inline-dllexport -g -Wall -Wextra -Wextra -fexceptions -mthreads $(DEFINES)
 INCPATH       = -I. -ID:/software/QT/6.9.2/mingw_64/include -ID:/software/QT/6.9.2/mingw_64/include/QtWidgets -ID:/software/QT/6.9.2/mingw_64/include/QtGui -ID:/software/QT/6.9.2/mingw_64/include/QtCore -Idebug -I/include -ID:/software/QT/6.9.2/mingw_64/mkspecs/win32-g++ 
@@ -1291,7 +1291,12 @@ debug/game_widget.o: game_widget.cpp game_widget.h \
 		D:/software/QT/6.9.2/mingw_64/include/QtWidgets/QMessageBox \
 		D:/software/QT/6.9.2/mingw_64/include/QtWidgets/qmessagebox.h \
 		D:/software/QT/6.9.2/mingw_64/include/QtWidgets/qdialog.h \
-		D:/software/QT/6.9.2/mingw_64/include/QtWidgets/qdialogbuttonbox.h
+		D:/software/QT/6.9.2/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+		D:/software/QT/6.9.2/mingw_64/include/QtGui/QPolygonF \
+		D:/software/QT/6.9.2/mingw_64/include/QtCore/QPointF \
+		D:/software/QT/6.9.2/mingw_64/include/QtGui/QPainterPath \
+		D:/software/QT/6.9.2/mingw_64/include/QtGui/qpainterpath.h \
+		D:/software/QT/6.9.2/mingw_64/include/QtGui/QGradient
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\game_widget.o game_widget.cpp
 
 debug/main_window.o: main_window.cpp main_window.h \

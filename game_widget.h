@@ -59,6 +59,18 @@ private:
     void generateFood();
     void generateNormalFood();
     void generateGoldenFood();
+    void generateBlueFood();
+    void generatePurpleFood();
+    void generateGreenFood();
+    void generateRainbowFood();
+    void generateOrangeFood();
+    void generateCyanFood();
+    void generatePinkFood();
+    
+    int getFoodPoints(FoodType type);
+    int getFoodDuration(FoodType type);
+    bool isFoodTemporary(FoodType type);
+    
     void moveSnake();
     bool checkCollision(const SnakeSegment& head);
     void gameOver();
@@ -66,6 +78,17 @@ private:
     void onFoodTimeout();
     void loadHighScore();
     void saveHighScore();
+    
+    void drawFood(QPainter& painter, const Food& food);
+    void drawNormalFood(QPainter& painter, int x, int y);
+    void drawGoldenFood(QPainter& painter, int x, int y);
+    void drawBlueFood(QPainter& painter, int x, int y);
+    void drawPurpleFood(QPainter& painter, int x, int y);
+    void drawGreenFood(QPainter& painter, int x, int y);
+    void drawRainbowFood(QPainter& painter, int x, int y);
+    void drawOrangeFood(QPainter& painter, int x, int y);
+    void drawCyanFood(QPainter& painter, int x, int y);
+    void drawPinkFood(QPainter& painter, int x, int y);
 };
 
 #endif
