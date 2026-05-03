@@ -113,7 +113,7 @@ public:
                 gameTimer->stop();
                 emit gamePaused();
             } else {
-                gameTimer->start(INITIAL_SPEED);
+                gameTimer->start();
                 emit gameResumed();
             }
             update();
@@ -355,6 +355,9 @@ public:
         // 设置窗口标题
         setWindowTitle(tr("贪吃蛇游戏"));
         
+        // 设置焦点策略，确保能接收键盘事件
+        setFocusPolicy(Qt::StrongFocus);
+        
         // 创建布局
         QVBoxLayout* mainLayout = new QVBoxLayout(this);
         
@@ -362,10 +365,12 @@ public:
         scoreLabel = new QLabel(tr("分数: 0"));
         scoreLabel->setFont(QFont("Arial", 16, QFont::Bold));
         scoreLabel->setAlignment(Qt::AlignCenter);
+        scoreLabel->setFocusPolicy(Qt::NoFocus);
         mainLayout->addWidget(scoreLabel);
         
         // 游戏区域
         gameWidget = new GameWidget();
+        gameWidget->setFocusPolicy(Qt::StrongFocus);
         mainLayout->addWidget(gameWidget);
         
         // 控制按钮布局
@@ -374,6 +379,7 @@ public:
         // 开始按钮
         startButton = new QPushButton(tr("开始游戏"));
         startButton->setFont(QFont("Arial", 12));
+        startButton->setFocusPolicy(Qt::NoFocus);
         connect(startButton, &QPushButton::clicked, this, &MainWindow::onStartClicked);
         buttonLayout->addWidget(startButton);
         
@@ -381,6 +387,7 @@ public:
         pauseButton = new QPushButton(tr("暂停"));
         pauseButton->setFont(QFont("Arial", 12));
         pauseButton->setEnabled(false);
+        pauseButton->setFocusPolicy(Qt::NoFocus);
         connect(pauseButton, &QPushButton::clicked, this, &MainWindow::onPauseClicked);
         buttonLayout->addWidget(pauseButton);
         
@@ -388,6 +395,7 @@ public:
         restartButton = new QPushButton(tr("重新开始"));
         restartButton->setFont(QFont("Arial", 12));
         restartButton->setEnabled(false);
+        restartButton->setFocusPolicy(Qt::NoFocus);
         connect(restartButton, &QPushButton::clicked, this, &MainWindow::onRestartClicked);
         buttonLayout->addWidget(restartButton);
         
@@ -408,28 +416,36 @@ public:
 protected:
     // 键盘事件处理
     void keyPressEvent(QKeyEvent* event) override {
-        switch (event->key()) {
-            case Qt::Key_Up:
-                gameWidget->setDirection(Up);
-                break;
-            case Qt::Key_Down:
-                gameWidget->setDirection(Down);
-                break;
-            case Qt::Key_Left:
-                gameWidget->setDirection(Left);
-                break;
-            case Qt::Key_Right:
-                gameWidget->setDirection(Right);
-                break;
-            case Qt::Key_Space:
-                // 空格键也可以暂停/继续
-                if (gameWidget->isRunning()) {
-                    onPauseClicked();
-                }
-                break;
-            default:
-                QWidget::keyPressEvent(event);
-                break;
+        // 只有在游戏运行且未暂停时才处理方向键
+        if (gameWidget->isRunning() && !gameWidget->isPaused()) {
+            switch (event->key()) {
+                case Qt::Key_Up:
+                    gameWidget->setDirection(Up);
+                    break;
+                case Qt::Key_Down:
+                    gameWidget->setDirection(Down);
+                    break;
+                case Qt::Key_Left:
+                    gameWidget->setDirection(Left);
+                    break;
+                case Qt::Key_Right:
+                    gameWidget->setDirection(Right);
+                    break;
+                case Qt::Key_Space:
+                    // 空格键也可以暂停/继续
+                    if (gameWidget->isRunning()) {
+                        onPauseClicked();
+                    }
+                    break;
+                default:
+                    QWidget::keyPressEvent(event);
+                    break;
+            }
+        } else if (event->key() == Qt::Key_Space && gameWidget->isRunning()) {
+            // 暂停状态下，空格键可以继续游戏
+            onPauseClicked();
+        } else {
+            QWidget::keyPressEvent(event);
         }
     }
 
@@ -474,7 +490,8 @@ private slots:
     
     // 游戏结束
     void onGameEnded() {
-        startButton->setEnabled(false);
+        startButton->setEnabled(true);
+        startButton->setText(tr("开始游戏"));
         pauseButton->setEnabled(false);
         restartButton->setEnabled(true);
         
@@ -482,7 +499,7 @@ private slots:
         QMessageBox msgBox;
         msgBox.setWindowTitle(tr("游戏结束"));
         msgBox.setText(tr("游戏结束！\n\n最终分数: %1").arg(gameWidget->getScore()));
-        msgBox.setInformativeText(tr("点击重新开始按钮可以再次游戏。"));
+        msgBox.setInformativeText(tr("点击开始游戏或重新开始按钮可以再次游戏。"));
         msgBox.setIcon(QMessageBox::Information);
         msgBox.setStandardButtons(QMessageBox::Ok);
         msgBox.exec();
